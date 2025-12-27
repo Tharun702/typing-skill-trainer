@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Typing Skill Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark">
+
+<div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <h1>Typing Skill Trainer</h1>
+        <button onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+
+        <!-- LEVEL SELECT (NEW) -->
+        <select id="levelSelect" onchange="changeLevel()">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+        </select>
+
+        <!-- TIME SELECT -->
+        <select id="timeSelect">
+            <option value="30">30 sec</option>
+            <option value="60" selected>60 sec</option>
+            <option value="120">120 sec</option>
+        </select>
+
+        <button onclick="startTest()">Start</button>
+        <button onclick="restartTest()">Restart</button>
+    </div>
+
+    <!-- PROGRESS BAR (NEW) -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- TEXT DISPLAY -->
+    <p id="textDisplay"></p>
+
+    <!-- INPUT -->
+    <input type="text" id="inputText" placeholder="Start typing..." disabled>
+
+    <!-- INFO -->
+    <div class="info">
+        <span>Time: <b id="time">0</b>s</span>
+        <span>WPM: <b id="wpm">0</b></span>
+        <span>Accuracy: <b id="accuracy">0</b>%</span>
+    </div>
+
+    <!-- BEST SCORE -->
+    <div class="best">
+        🏆 Best WPM: <b id="bestWpm">0</b> |
+        🎯 Best Accuracy: <b id="bestAcc">0</b>%
+    </div>
+
+</div>
+
+<!-- KEYBOARD (FIXED BOTTOM) -->
+<div class="keyboard">
+    <div class="key-row">
+        <span class="key">Q</span><span class="key">W</span><span class="key">E</span>
+        <span class="key">R</span><span class="key">T</span><span class="key">Y</span>
+        <span class="key">U</span><span class="key">I</span><span class="key">O</span>
+        <span class="key">P</span>
+    </div>
+    <div class="key-row">
+        <span class="key">A</span><span class="key">S</span><span class="key">D</span>
+        <span class="key">F</span><span class="key">G</span><span class="key">H</span>
+        <span class="key">J</span><span class="key">K</span><span class="key">L</span>
+    </div>
+    <div class="key-row">
+        <span class="key">Z</span><span class="key">X</span><span class="key">C</span>
+        <span class="key">V</span><span class="key">B</span><span class="key">N</span>
+        <span class="key">M</span>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* ---------- GLOBAL ---------- */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: 0.3s;
+}
+
+/* DARK MODE */
+body.dark {
+    background: #020617;
+    color: #f8fafc;
+}
+
+/* LIGHT MODE */
+body.light {
+    background: #f8fafc;
+    color: #020617;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    border-radius: 10px;
+    padding: 25px;
+    width: 460px;
+    margin-bottom: 180px; /* space for keyboard */
+}
+
+/* ---------- TOP BAR ---------- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ---------- CONTROLS ---------- */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+button, select {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* ---------- TEXT DISPLAY ---------- */
+#textDisplay {
+    padding: 15px;
+    border-radius: 5px;
+    min-height: 70px;
+}
+
+body.dark #textDisplay {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.light #textDisplay {
+    background: #e5e7eb;
+    color: #020617;
+}
+
+#textDisplay span {
+    font-family: monospace;
+    font-size: 18px;
+}
+
+/* ---------- TYPING STATES ---------- */
+.correct { color: #22c55e; }
+.wrong { color: #ef4444; }
+
+.current {
+    border-bottom: 2px solid #3b82f6;
+    animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* ---------- INPUT ---------- */
+#inputText {
+    width: 100%;
+    margin-top: 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: transparent;
+    caret-color: #3b82f6;
+    font-size: 18px;
+}
+
+/* ---------- INFO ---------- */
+.info, .best {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* ---------- PROGRESS BAR ---------- */
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #cbd5e1;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    border-radius: 5px;
+    transition: width 0.2s;
+}
+
+/* ---------- KEYBOARD ---------- */
+.keyboard {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 15px;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+body.dark .keyboard {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+body.light .keyboard {
+    background: rgba(226, 232, 240, 0.95);
+}
+
+.key-row {
+    text-align: center;
+    margin: 5px 0;
+}
+
+.key {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 3px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 14px;
+    background: #334155;
+    color: white;
+}
+
+body.light .key {
+    background: #cbd5f5;
+    color: #020617;
+}
+
+.key.active {
+    background: #22c55e !important;
+    color: white;
+}
+
+.key.next {
+    background: #facc15 !important;
+    color: black;
+}
